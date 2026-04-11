@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -11,11 +10,6 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
         'name',
         'email',
@@ -48,21 +42,33 @@ class User extends Authenticatable
         return $this->hasOne(Siswa::class, 'id_user');
     }
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
+    // --- Helper Role Functions ---
+    public function isAdmin() {
+        return $this->role === 'admin';
+    }
+
+    public function isGuru() {
+        return $this->role === 'guru';
+    }
+
+    public function isSiswa() {
+        return $this->role === 'siswa';
+    }
+
+    public function isOrangTua() {
+        return $this->role === 'orangtua';
+    }
+
+    public function isKepalaMadrasah() {
+        return $this->role === 'kepala_madrasah';
+    }
+    // ----------------------------
+
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
