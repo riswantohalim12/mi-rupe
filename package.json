@@ -1,4 +1,9 @@
 {
+
+    "engines": {
+  "node": "20.x"
+}
+    
     "private": true,
     "type": "module",
     "scripts": {
